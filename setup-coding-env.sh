@@ -38,11 +38,11 @@ fi
 export PATH="$HOME/.cargo/bin:$PATH"
 rustup component add clippy rustfmt rust-analyzer
 
-# echo "==> 4. Installation de Node / TypeScript / Vite+"
-# if ! command -v vp >/dev/null 2>&1; then
-#   # Installe la CLI Vite+ (qui gère l'environnement runtime/toolchain Vite+ et les projets Vite)
-#   curl -fsSL https://vite.plus | sh || true
-# fi
+echo "==> 4. Installation de Node / TypeScript / Vite+"
+if ! command -v vp >/dev/null 2>&1; then
+  # Installe la CLI Vite+ (qui gère l'environnement runtime/toolchain Vite+ et les projets Vite)
+  curl -fsSL https://vite.plus | bash || true
+fi
 
 echo "==> 5. Installation de Oh My Zsh + Powerlevel10k + plugins"
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
