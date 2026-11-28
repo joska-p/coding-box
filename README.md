@@ -76,6 +76,7 @@ Les volumes nommés dans [compose.yaml](compose.yaml) conservent tes identifiant
 | Commande              | Action                                                        |
 | :-------------------- | :------------------------------------------------------------ |
 | `make help`           | Liste toutes les cibles disponibles                           |
+| `VITE_PORT=5174 make up` | Démarre avec un port Vite personnalisé (défaut : 5173)     |
 | `make up`             | Construit (si besoin) et démarre le conteneur                 |
 | `make shell`          | Ouvre un terminal `zsh` dans `coding-box`                     |
 | `make down`           | Stoppe et supprime le conteneur (conserve les volumes d'auth) |
@@ -90,7 +91,7 @@ Les volumes nommés dans [compose.yaml](compose.yaml) conservent tes identifiant
 ```text
 coding-box/
 ├── Dockerfile                # Image complète (paquets, toolchains, CLI IA, Oh My Zsh)
-├── compose.yaml              # Config Podman (keep-id, volumes persistants, port 8888)
+├── compose.yaml              # Config Podman (keep-id, volumes persistants, network host)
 ├── Makefile                  # Commandes simples côté host
 ├── dotfiles/                 # Configs shell et git versionnées
 │   ├── .zshrc

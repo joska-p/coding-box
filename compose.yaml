@@ -14,9 +14,8 @@ services:
     stdin_open: true
     tty: true
     userns_mode: keep-id
+    network_mode: host
     working_dir: /workspace
-    ports:
-      - "${JUPYTER_PORT:-8888}:8888"
     volumes:
       # Dossier contenant tes projets sur le host (par défaut le dossier parent de coding-box)
       - ${WORKSPACE_DIR:-..}:/workspace:z
