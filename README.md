@@ -4,18 +4,18 @@ Environnement de développement reproductible dans un conteneur **Podman** (Debi
 
 ## Ce qui est inclus
 
-* **Système & CLI** : `git`, `gh` (GitHub CLI), `zsh` (Oh My Zsh + Powerlevel10k + `zsh-autosuggestions` + `zsh-syntax-highlighting`), `ripgrep`, `fd`, `bat`, `jq`, `fzf`, `tree`, `unzip`, `ffmpeg`, `imagemagick`, `build-essential`.
-* **Langages & runtimes** :
-  * **Python** via `uv` (avec Python par défaut installé).
-  * **Rust** via `rustup` (`clippy`, `rustfmt`, `rust-analyzer`).
-  * **JS / TypeScript** via `Vite+` (`vp`).
-* **Agents IA CLI** : `opencode` et Antigravity CLI (`agy`).
-* **Dotfiles** : [dotfiles/.zshrc](dotfiles/.zshrc), [dotfiles/.p10k.zsh](dotfiles/.p10k.zsh), [dotfiles/.gitconfig](dotfiles/.gitconfig).
+- **Système & CLI** : `git`, `gh` (GitHub CLI), `zsh` (Oh My Zsh + Powerlevel10k + `zsh-autosuggestions` + `zsh-syntax-highlighting`), `ripgrep`, `fd`, `bat`, `jq`, `fzf`, `tree`, `unzip`, `ffmpeg`, `imagemagick`, `build-essential`.
+- **Langages & runtimes** :
+  - **Python** via `uv` (avec Python par défaut installé).
+  - **Rust** via `rustup` (`clippy`, `rustfmt`, `rust-analyzer`).
+  - **JS / TypeScript** via `Vite+` (`vp`).
+- **Agents IA CLI** : `opencode` et Antigravity CLI (`agy`).
+- **Dotfiles** : [dotfiles/.zshrc](dotfiles/.zshrc), [dotfiles/.p10k.zsh](dotfiles/.p10k.zsh), [dotfiles/.gitconfig](dotfiles/.gitconfig).
 
 ## Prérequis sur le host
 
-* `podman` et `podman compose` (ou `podman-compose`)
-* `make` (optionnel, toutes les commandes restent utilisables directement avec `podman compose`)
+- `podman` et `podman compose` (ou `podman-compose`)
+- `make` (optionnel, toutes les commandes restent utilisables directement avec `podman compose`)
 
 ## Mise en place sur un nouveau host
 
@@ -40,7 +40,7 @@ Environnement de développement reproductible dans un conteneur **Podman** (Debi
    make up
    ```
 
-   *(Équivalent sans `make` : `USER_UID=$(id -u) USER_GID=$(id -g) podman compose up -d`)*
+   _(Équivalent sans `make` : `USER_UID=$(id -u) USER_GID=$(id -g) podman compose up -d`)_
 
 3. **Entrer dans le shell** :
 
@@ -55,7 +55,7 @@ Les volumes nommés dans [compose.yaml](compose.yaml) conservent tes identifiant
 1. **Créer une nouvelle clé SSH** :
 
    ```bash
-   ssh-keygen -t ed25519 -C "jpotin@gmail.com"
+   ssh-keygen -t ed25519 -C "james@gmail.com"
    cat ~/.ssh/id_ed25519.pub
    ```
 
@@ -68,20 +68,20 @@ Les volumes nommés dans [compose.yaml](compose.yaml) conservent tes identifiant
    ```
 
 3. **Connecter les agents IA** (si utilisés) :
-   * `agy` (Antigravity CLI)
-   * `opencode`
+   - `agy` (Antigravity CLI)
+   - `opencode`
 
 ## Commandes courantes
 
-| Commande | Action |
-| :--- | :--- |
-| `make help` | Liste toutes les cibles disponibles |
-| `make up` | Construit (si besoin) et démarre le conteneur |
-| `make shell` | Ouvre un terminal `zsh` dans `coding-box` |
-| `make down` | Stoppe et supprime le conteneur (conserve les volumes d'auth) |
-| `make rebuild` | Reconstruit l'image sans cache et recrée le conteneur |
-| `make apply-dotfiles` | Pousse les dotfiles modifiés dans le conteneur en cours |
-| `make status` | Vérifie l'état du conteneur |
+| Commande              | Action                                                        |
+| :-------------------- | :------------------------------------------------------------ |
+| `make help`           | Liste toutes les cibles disponibles                           |
+| `make up`             | Construit (si besoin) et démarre le conteneur                 |
+| `make shell`          | Ouvre un terminal `zsh` dans `coding-box`                     |
+| `make down`           | Stoppe et supprime le conteneur (conserve les volumes d'auth) |
+| `make rebuild`        | Reconstruit l'image sans cache et recrée le conteneur         |
+| `make apply-dotfiles` | Pousse les dotfiles modifiés dans le conteneur en cours       |
+| `make status`         | Vérifie l'état du conteneur                                   |
 
 > Si `coding-box` est monté dans `/workspace/coding-box`, tu peux aussi exécuter `./scripts/apply-dotfiles.sh` depuis l'intérieur du conteneur pour lier symboliquement tes dotfiles.
 
