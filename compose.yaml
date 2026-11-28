@@ -1,0 +1,37 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USERNAME: dev
+        USER_UID: ${USER_UID:-1000}
+        USER_GID: ${USER_GID:-1000}
+    image: coding-box:latest
+    container_name: coding-box
+    hostname: coding-box
+    init: true
+    stdin_open: true
+    tty: true
+    userns_mode: keep-id
+    working_dir: /workspace
+    ports:
+      - "${JUPYTER_PORT:-8888}:8888"
+    volumes:
+      # Dossier contenant tes projets sur le host (par défaut le dossier parent de coding-box)
+      - ${WORKSPACE_DIR:-..}:/workspace:z
+      # Persistance de l'authentification manuelle (SSH, gh, agents IA) et de l'historique zsh
+      - coding_box_ssh:/home/dev/.ssh
+      - coding_box_gh:/home/dev/.config/gh
+      - coding_box_gemini:/home/dev/.gemini
+      - coding_box_opencode_cfg:/home/dev/.config/opencode
+      - coding_box_opencode_data:/home/dev/.local/share/opencode
+      - coding_box_zsh_state:/home/dev/.local/state/zsh
+
+volumes:
+  coding_box_ssh:
+  coding_box_gh:
+  coding_box_gemini:
+  coding_box_opencode_cfg:
+  coding_box_opencode_data:
+  coding_box_zsh_state:

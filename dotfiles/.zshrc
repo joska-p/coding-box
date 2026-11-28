@@ -17,10 +17,12 @@ source "$ZSH/oh-my-zsh.sh"
 # --- p10k config ---
 [[ -f "$HOME/.p10k.zsh" ]] && source "$HOME/.p10k.zsh"
 
-# --- PATH (uv, Cargo, local binaries) ---
-export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+# --- PATH (uv, Cargo, OpenCode, local binaries) ---
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.opencode/bin:$PATH"
 
-# --- General ---
+# --- General & Persistent History ---
+export HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+[[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
 export HISTSIZE=50000
 export SAVEHIST=100000
 setopt HIST_IGNORE_DUPS HIST_IGNORE_ALL_DUPS SHARE_HISTORY
@@ -32,5 +34,9 @@ alias gp='git push'
 alias gl='git pull'
 alias py='uv run python'
 alias ipy='uv run --with ipython ipython'
-alias jl='uv run --with jupyterlab jupyter lab --no-browser --port=8888'
+alias jl='uv run --with jupyterlab jupyter lab --no-browser --host 0.0.0.0 --port=8888'
 alias serve='npx serve'
+
+# --- Toolchains env ---
+[[ -f "$HOME/.local/bin/env" ]] && source "$HOME/.local/bin/env"
+[[ -f "$HOME/.config/vite-plus/env" ]] && source "$HOME/.config/vite-plus/env"
