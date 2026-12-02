@@ -1,0 +1,10 @@
+{
+    "terminal": {
+        "shell": {
+            "with_arguments": {
+                "program": "podman",
+                "args": ["exec", "-it", "coding-box", "zsh"]
+            }
+        }
+    },
+}
