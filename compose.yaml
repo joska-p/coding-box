@@ -15,6 +15,10 @@ services:
     tty: true
     userns_mode: keep-id
     network_mode: host
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${RENDER_GID}"
     shm_size: "1g"
     environment:
       - DISPLAY=${DISPLAY:-:0}
