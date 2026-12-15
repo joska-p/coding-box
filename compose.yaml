@@ -15,22 +15,37 @@ services:
     tty: true
     userns_mode: keep-id
     network_mode: host
+    shm_size: "1g"
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      # Décommente si tu utilises Wayland nativement et que nécessaire :
+      # - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}
+      # - XDG_RUNTIME_DIR=/tmp/runtime-dev
     working_dir: /workspace
     volumes:
       # Dossier contenant tes projets sur le host (par défaut le dossier parent de coding-box)
       - ${WORKSPACE_DIR:-..}:/workspace:z
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
       # Persistance de l'authentification manuelle (SSH, gh, agents IA) et de l'historique zsh
       - coding_box_ssh:/home/dev/.ssh
       - coding_box_gh:/home/dev/.config/gh
+      - coding_box_agents:/home/dev/.agents
       - coding_box_gemini:/home/dev/.gemini
       - coding_box_opencode_cfg:/home/dev/.config/opencode
       - coding_box_opencode_data:/home/dev/.local/share/opencode
+      - coding_box_pi:/home/dev/.pi
+      - coding_box_omp:/home/dev/.omp
+      - coding_box_mitmproxy:/home/dev/.mitmproxy
       - coding_box_zsh_state:/home/dev/.local/state/zsh
 
 volumes:
   coding_box_ssh:
   coding_box_gh:
+  coding_box_agents:
   coding_box_gemini:
   coding_box_opencode_cfg:
   coding_box_opencode_data:
+  coding_box_pi:
+  coding_box_omp:
+  coding_box_mitmproxy:
   coding_box_zsh_state:

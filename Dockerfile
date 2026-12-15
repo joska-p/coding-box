@@ -27,6 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     imagemagick \
     glslang-tools \
+    shellcheck \
     && mkdir -p -m 755 /etc/apt/keyrings \
     && curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
        -o /etc/apt/keyrings/githubcli-archive-keyring.gpg \
@@ -59,8 +60,12 @@ ENV HOME="/home/${USERNAME}" \
 RUN mkdir -p \
     "${HOME}/.ssh" \
     "${HOME}/.config/gh" \
+    "${HOME}/.agents" \
     "${HOME}/.config/opencode" \
     "${HOME}/.local/share/opencode" \
+    "${HOME}/.pi" \
+    "${HOME}/.omp" \
+    "${HOME}/.mitmproxy" \
     "${HOME}/.local/state/zsh" \
     "${HOME}/.gemini" \
     && chmod 700 "${HOME}/.ssh"
