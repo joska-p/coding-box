@@ -1,7 +1,9 @@
-USER_UID := $(shell id -u)
-USER_GID := $(shell id -g)
-RENDER_GID := $(shell stat -c '%g' /dev/dri/renderD128 2>/dev/null)
-COMPOSE    := USER_UID=$(USER_UID) USER_GID=$(USER_GID) RENDER_GID=$(RENDER_GID) podman compose
+USER_UID        := $(shell id -u)
+USER_GID        := $(shell id -g)
+RENDER_GID      := $(shell stat -c '%g' /dev/dri/renderD128 2>/dev/null)
+WAYLAND_SOCKET  := $(XDG_RUNTIME_DIR)/$(WAYLAND_DISPLAY)
+COMPOSE         := USER_UID=$(USER_UID) USER_GID=$(USER_GID) RENDER_GID=$(RENDER_GID) WAYLAND_SOCKET=$(WAYLAND_SOCKET) WAYLAND_DISPLAY=$(WAYLAND_DISPLAY) DISPLAY=$(DISPLAY) podman compose
+
 
 .PHONY: help build rebuild up down restart shell logs status apply-dotfiles
 

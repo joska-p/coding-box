@@ -21,14 +21,16 @@ services:
       - "${RENDER_GID}"
     shm_size: "1g"
     environment:
-      - DISPLAY=${DISPLAY:-:0}
-      # Décommente si tu utilises Wayland nativement et que nécessaire :
-      # - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}
-      # - XDG_RUNTIME_DIR=/tmp/runtime-dev
+      - XDG_RUNTIME_DIR=/tmp
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY}
+      - DISPLAY=${DISPLAY}
+      - MOZ_ENABLE_WAYLAND=1 # Force Wayland sur Firefox
+      - OZONE_PLATFORM=wayland # Force Wayland sur Chromium/Electron
     working_dir: /workspace
     volumes:
       # Dossier contenant tes projets sur le host (par défaut le dossier parent de coding-box)
       - ${WORKSPACE_DIR:-..}:/workspace:z
+      - ${WAYLAND_SOCKET}:/tmp/${WAYLAND_DISPLAY}
       - /tmp/.X11-unix:/tmp/.X11-unix:ro
       # Persistance de l'authentification manuelle (SSH, gh, agents IA) et de l'historique zsh
       - coding_box_ssh:/home/dev/.ssh
