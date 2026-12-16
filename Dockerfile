@@ -28,6 +28,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     imagemagick \
     glslang-tools \
     shellcheck \
+    libgl1-mesa-dri \
+    libegl1-mesa \
+    mesa-utils \
     && mkdir -p -m 755 /etc/apt/keyrings \
     && curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
        -o /etc/apt/keyrings/githubcli-archive-keyring.gpg \
